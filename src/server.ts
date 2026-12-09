@@ -17,7 +17,7 @@ const angularApp = new AngularNodeAppEngine();
  * Uncomment and define endpoints as necessary.
  *
  * Example:
- * ```ts
+ * 
  * app.get('/api/{*splat}', (req, res) => {
  *   // Handle API request
  * });
