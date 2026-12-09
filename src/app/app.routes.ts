@@ -22,6 +22,7 @@ import { Checkout } from './Pages/checkout/checkout';
 import { OrderDetail } from './Panel/pages/order/component/order-detail/order-detail';
 import { AboutUs } from './Pages/about-us/about-us';
 import { ContactUs } from './Pages/contact-us/contact-us';
+import { ThankYouPage } from './Pages/thank-you-page/thank-you-page';
 
 export const routes: Routes = [
      {
@@ -59,6 +60,7 @@ export const routes: Routes = [
   path: 'checkout',
   component: Checkout
 },
+{ path: 'thank-you', component: ThankYouPage },
       {path:'login', component: Login,  canActivate: [guestGuard],}
     ]
   },

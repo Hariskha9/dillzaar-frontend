@@ -1,0 +1,63 @@
+
+.success-icon {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #25221e;
+  background: #e0e0e0;
+  border: 1px solid #e5d8bd;
+  animation: successScale 0.6s ease-out;
+}
+
+.order-card {
+  padding: 30px 20px;
+  background: #ffffff;
+  border: 1px solid #e9e4da;
+}
+
+.primary-btn,
+.secondary-btn {
+  padding: 15px 28px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.primary-btn {
+  background: #25221e;
+  color: white;
+  border: 1px solid #25221e;
+}
+
+.primary-btn:hover {
+  background: #cacaca;
+  border-color: #cacaca;
+  color: #25221e;
+}
+
+.secondary-btn {
+  background: transparent;
+  color: #25221e;
+  border: 1px solid #cacaca;
+}
+
+.secondary-btn:hover {
+  background: #cacaca;
+}
+
+@keyframes successScale {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

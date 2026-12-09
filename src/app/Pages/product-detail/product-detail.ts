@@ -1,6 +1,6 @@
 
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { ChangeDetectorRef, Component, inject, OnInit, PLATFORM_ID } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterModule, ActivatedRoute, Router } from '@angular/router';
 
 import { ProductCard } from '../shared-compnent/product-card/product-card';
@@ -20,9 +20,10 @@ import { CartService } from '../../core/services/cart/cart-service';
   styleUrl: './product-detail.css'
 })
 export class ProductDetail implements OnInit {
-
+encodeURIComponent = encodeURIComponent;
   // Current product
   product: Productdata | null = null;
+private platformId = inject(PLATFORM_ID);
 
   // Related products
   relatedProducts: any[] = [];
@@ -53,26 +54,83 @@ export class ProductDetail implements OnInit {
     private router: Router,
   ) {}
 
+//   ngOnInit(): void {
+//     window.scrollTo({
+//   top: 0,
+//   behavior: 'smooth'
+// });
+//     const navigationProduct = history.state?.product;
+
+//  if (navigationProduct) {
+
+//       // Product came from product card
+//       this.product = navigationProduct;
+//               this.selectedImage = this.productImages[0] || '';
+
+//       this.loading = false;
+//       this.cdr.detectChanges()
+// console.log('state', this.product)
+//     } else {
+
+//       // Direct URL access: fetch product from API
+//        this.route.paramMap.subscribe(params => {
+//       const slug = params.get('slug');
+
+//       if (slug) {
+//         this.loadProduct(slug);
+//       } else {
+//         this.loading = false;
+//         this.errorMessage = 'Product not found.';
+//       }
+//     });
+
+//     }
+
+//   }
+
+
+
+
+
+
+
+
+  // Load product using slug
+  
+  
   ngOnInit(): void {
+
+  let navigationProduct: any = null;
+
+  // Browser-only operations
+  if (isPlatformBrowser(this.platformId)) {
+
     window.scrollTo({
-  top: 0,
-  behavior: 'smooth'
-});
-    const navigationProduct = history.state?.product;
+      top: 0,
+      behavior: 'smooth'
+    });
 
- if (navigationProduct) {
+    navigationProduct = history.state?.product;
+  }
 
-      // Product came from product card
-      this.product = navigationProduct;
-              this.selectedImage = this.productImages[0] || '';
+  if (navigationProduct) {
 
-      this.loading = false;
-      this.cdr.detectChanges()
-console.log('state', this.product)
-    } else {
+    // Product came from product card
+    this.product = navigationProduct;
 
-      // Direct URL access: fetch product from API
-       this.route.paramMap.subscribe(params => {
+    this.selectedImage = this.productImages[0] || '';
+
+    this.loading = false;
+
+    this.cdr.detectChanges();
+
+    console.log('state', this.product);
+
+  } else {
+
+    // Direct URL access: fetch product from API
+    this.route.paramMap.subscribe(params => {
+
       const slug = params.get('slug');
 
       if (slug) {
@@ -81,13 +139,12 @@ console.log('state', this.product)
         this.loading = false;
         this.errorMessage = 'Product not found.';
       }
+
     });
 
-    }
-
   }
+}
 
-  // Load product using slug
   loadProduct(slug: string): void {
     this.loading = true;
     this.errorMessage = '';
@@ -373,6 +430,7 @@ console.log('state', this.product)
             isWishlisted: false
           }));
 
+
         this.relatedLoading = false;
                 this.cdr.detectChanges()
 
@@ -430,7 +488,9 @@ console.log('state', this.product)
     this.product,
     quantity
   );
-
+console.log('Selected product:', this.product);
+console.log('Quantity:', this.quantity);
+console.log('Stock:', this.product.stock_quantity);
   alert('Product added to your bag successfully!');
 }
 
@@ -473,6 +533,12 @@ buyNow(): void {
 
   this.router.navigate(['/checkout']);
 
+}
+
+
+testClick(): void {
+  console.log('Button click is working!');
+  alert('Angular click event is working!');
 }
   
 }

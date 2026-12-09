@@ -45,4 +45,14 @@ export class ProductCard {
     ((regularPrice - salePrice) / regularPrice) * 100
   );
 }
+
+  get availability(): string {
+    if (!this.product) {
+      return 'Unavailable';
+    }
+
+    return this.product.stock_quantity > 0
+      ? 'In Stock'
+      : 'Out of Stock';
+  }
 }

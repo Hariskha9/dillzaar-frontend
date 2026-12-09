@@ -10,6 +10,7 @@ import { RouterModule } from '@angular/router';
 
 import { CartService, CartItem } from '../../core/services/cart/cart-service';
 import { Orderservice } from '../../core/services/order/orderservice';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-checkout',
@@ -28,7 +29,7 @@ export class Checkout implements OnInit{
   private orderService = inject(Orderservice);
 
   public cartService = inject(CartService);
-
+private router = inject(Router);
   cartItems: CartItem[] = [];
 
   loading = false;
@@ -121,6 +122,13 @@ export class Checkout implements OnInit{
         this.cartService.clearCart();
 
         this.cartItems = [];
+
+          // Redirect to Thank You page
+    this.router.navigate(['/thank-you'], {
+      state: {
+        orderNumber: this.orderNumber
+      }
+    });
 
       },
 

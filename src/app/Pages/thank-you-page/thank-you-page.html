@@ -1,0 +1,84 @@
+
+<section class="min-h-screen bg-gray-100 px-4 py-16 flex items-center justify-center">
+
+  <div class="max-w-2xl w-full text-center">
+
+    <!-- Success Icon -->
+    <div class="flex justify-center mb-8">
+      <div class="success-icon">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          class="w-12 h-12"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M5 12.5l4.5 4.5L19 7"
+          />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Heading -->
+    <p class="text-xs font-bold tracking-[0.35em] uppercase text-black mb-4">
+      KHANI BY KHANAM
+    </p>
+
+    <h1 class="font-serif text-4xl sm:text-5xl text-[#25221e] mb-5">
+      Thank You For Your Order!
+    </h1>
+
+    <p class="text-gray-500 text-sm sm:text-base leading-7 max-w-lg mx-auto">
+      Your order has been successfully placed. Thank you for choosing
+      Khani by Khanam. We appreciate your trust and look forward to
+      serving you.
+    </p>
+
+    <!-- Order Details -->
+    @if (orderNumber) {
+      <div class="order-card mt-10">
+        <p class="text-xs uppercase tracking-[0.2em] text-gray-500 mb-3">
+          Your Order Number
+        </p>
+
+        <h2 class="text-xl sm:text-2xl font-semibold tracking-wider text-[#a68b55]">
+          {{ orderNumber }}
+        </h2>
+
+        <p class="text-xs text-gray-400 mt-3">
+          Please keep this number for your reference.
+        </p>
+      </div>
+    }
+
+    <!-- Buttons -->
+    <div class="flex flex-col sm:flex-row gap-4 justify-center mt-10">
+
+      <a
+        routerLink="/products"
+        class="primary-btn"
+      >
+        CONTINUE SHOPPING
+      </a>
+
+      <a
+        routerLink="/"
+        class="secondary-btn"
+      >
+        BACK TO HOME
+      </a>
+
+    </div>
+
+    <!-- Footer -->
+    <p class="text-xs tracking-wide text-gray-400 mt-12">
+      ELEGANCE IN EVERY THREAD
+    </p>
+
+  </div>
+
+</section>

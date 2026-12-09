@@ -29,6 +29,14 @@
     
   </span>
 }
+
+@if (availability == 'Out of Stock') {
+  <span class="bg-white font-semibold text-[12.9px] md:text-[15.9px] absolute top-40 left-0  py-1 px-2 rounded-r-2xl text-red-500 border-r-5 border-t-2 border-b-2 border-red-500">
+ 
+        {{availability}}
+    
+  </span>
+}
     <!-- Top-Right Circular Wishlist Button -->
     <button 
       type="button"
