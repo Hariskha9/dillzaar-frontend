@@ -26,6 +26,7 @@ import {
 } from '../../core/services/product/product';
 
 import { CartService } from '../../core/services/cart/cart-service';
+import { SeoService } from '../../core/services/seo/seo.service';
 
 @Component({
   selector: 'app-product-detail',
@@ -81,7 +82,8 @@ export class ProductDetail implements OnInit {
     private productService: Product,
     private cartService: CartService,
     private router: Router,
-      private cdr: ChangeDetectorRef
+      private cdr: ChangeDetectorRef,
+      private seoService: SeoService
   ) {}
 
   // ==========================================
@@ -157,6 +159,56 @@ loadProduct(slug: string): void {
  
 
   this.cdr.markForCheck();
+
+  this.seoService.update({
+
+  title: `${productData.name} - Buy Online`,
+
+  description:
+    productData.short_description ||
+    productData.description ||
+    `${productData.name} available online at Khani by Khanam.`,
+
+  url: `https://khanibykhanam.pk/product/${productData.slug}`,
+
+  image: productData.featured_image,
+
+  type: 'product',
+
+  robots: productData.is_active
+    ? 'index, follow'
+    : 'noindex, nofollow',
+
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: productData.name,
+    description:
+      productData.short_description ||
+      productData.description,
+    image: this.productImages,
+    sku: productData.sku,
+    brand: {
+      '@type': 'Brand',
+      name: 'Khani by Khanam'
+    },
+    offers: {
+      '@type': 'Offer',
+      url: `https://khanibykhanam.pk/product/${productData.slug}`,
+      priceCurrency: 'PKR',
+      price: String(
+        productData.sale_price > 0
+          ? productData.sale_price
+          : productData.regular_price
+      ),
+      availability:
+        productData.stock_quantity > 0
+          ? 'https://schema.org/InStock'
+          : 'https://schema.org/OutOfStock'
+    }
+  }
+
+});
 
   this.loadRelatedProducts(Number(productData.id));
 

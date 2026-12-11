@@ -29,20 +29,46 @@ export const routes: Routes = [
     path: '',
     component: Body,
     children: [
-      { path: '', component: Home },
+      { path: '', component: Home, 
+         data: {
+      seo: {
+        title: 'Ladies Clothing Online in Pakistan',
+        description: 'Shop elegant ladies suits and the latest fashion collections at Khani by Khanam. Discover quality fabrics and stylish designs.',
+        image: 'https://khanibykhanam.pk/assets/images/seo-default.webp'
+      }
+    }
+       },
         {
     path: 'about-us',
     component: AboutUs,
+    data: {
+      seo: {
+        title: 'About Us',
+        description: 'Learn about Khani by Khanam, our clothing collections and our commitment to elegance and quality.'
+      }
+    }
   },
   
 
   {
     path: 'contact-us',
     component: ContactUs,
+     data: {
+      seo: {
+        title: 'Contact Us',
+        description: 'Contact Khani by Khanam for product information, orders and customer support.'
+      }
+    }
   },
       {
     path: 'products',
-   component: AllProduct
+   component: AllProduct,
+    data: {
+      seo: {
+        title: 'Shop All Ladies Clothing Collections',
+        description: 'Explore all ladies clothing collections at Khani by Khanam. Find elegant designs, quality fabrics and new arrivals.'
+      }
+    }
   },
        { path: 'product/:slug', component: ProductDetail },
 
@@ -54,7 +80,14 @@ export const routes: Routes = [
   },
        {
   path: 'cart',
-  component: Cart
+  component: Cart,
+  data: {
+  seo: {
+    title: 'Shopping Cart',
+    description: 'View your shopping cart.',
+    robots: 'noindex, follow'
+  }
+}
 },
 {
   path: 'checkout',
